@@ -1,0 +1,651 @@
+/* ===================================
+   Notion 风格 - 作品集网站样式表
+   =================================== */
+
+/* CSS 变量 - 色彩系统 */
+:root {
+  /* 主色调 */
+  --color-bg: #FFFFFF;
+  --color-bg-secondary: #F7F6F3;
+  --color-accent: #E8B4B8;
+  --color-accent-light: #F0D9DB;
+  --color-text: #37352F;
+  --color-text-secondary: #787774;
+  --color-text-light: #9B9A97;
+  
+  /* 功能色 */
+  --color-success: #4CAF50;
+  --color-warning: #FF9800;
+  --color-error: #E57373;
+  
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.06);
+  
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  
+  /* 间距 */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  
+  /* 字体 */
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Courier New', Courier, monospace;
+}
+
+/* 基础重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* ===================================
+   导航栏
+   =================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md) var(--space-2xl);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  border-bottom: 1px solid rgba(55, 53, 47, 0.06);
+}
+
+.nav-logo {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+  color: var(--color-text);
+  background: rgba(55, 53, 47, 0.04);
+}
+
+.nav-btn.active {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--color-text);
+}
+
+/* 移动端菜单 */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  background: var(--color-bg);
+  padding: var(--space-lg);
+  border-bottom: 1px solid rgba(55, 53, 47, 0.06);
+  z-index: 99;
+}
+
+.mobile-menu.active {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.mobile-nav-btn {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: var(--space-md);
+  text-align: left;
+  border-radius: var(--radius-md);
+}
+
+.mobile-nav-btn:hover {
+  background: var(--color-bg-secondary);
+}
+
+/* ===================================
+   通用区块
+   =================================== */
+.section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4xl) var(--space-2xl);
+}
+
+/* ===================================
+   关于区域
+   =================================== */
+.about-section {
+  background: var(--color-bg);
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3xl);
+  max-width: 900px;
+  width: 100%;
+}
+
+.about-avatar {
+  flex-shrink: 0;
+}
+
+.about-avatar img {
+  width: 180px;
+  height: 180px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  box-shadow: var(--shadow-md);
+}
+
+.about-content {
+  flex: 1;
+}
+
+.about-content h1 {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+  color: var(--color-text);
+}
+
+.about-intro {
+  font-size: 1.1rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-lg);
+  line-height: 1.8;
+}
+
+/* 技能标签 */
+.skills-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.skill-tag {
+  background: var(--color-bg-secondary);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+/* 按钮样式 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-outline {
+  border: 1px solid rgba(55, 53, 47, 0.2);
+  color: var(--color-text);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  border-color: var(--color-text);
+  background: rgba(55, 53, 47, 0.04);
+}
+
+.btn-primary {
+  background: var(--color-text);
+  color: var(--color-bg);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: var(--color-text-secondary);
+}
+
+.about-actions {
+  margin-top: var(--space-md);
+}
+
+/* ===================================
+   作品区域
+   =================================== */
+.works-section {
+  background: var(--color-bg-secondary);
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--space-3xl);
+  padding-bottom: var(--space-3xl);
+  min-height: auto;
+}
+
+.works-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+  width: 100%;
+  max-width: 1200px;
+}
+
+.works-header h2 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  margin-bottom: var(--space-lg);
+}
+
+/* 筛选标签 */
+.filter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: var(--color-bg);
+  border: 1px solid rgba(55, 53, 47, 0.09);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: rgba(55, 53, 47, 0.2);
+}
+
+.filter-btn.active {
+  background: var(--color-text);
+  color: var(--color-bg);
+  border-color: var(--color-text);
+}
+
+/* 作品网格 */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-xl);
+  max-width: 1200px;
+  width: 100%;
+}
+
+/* 作品卡片 */
+.work-card {
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(55, 53, 47, 0.06);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.work-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.work-card.hidden {
+  display: none;
+}
+
+.work-image {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+
+.work-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.work-card:hover .work-image img {
+  transform: scale(1.05);
+}
+
+/* 悬停遮罩 */
+.work-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(55, 53, 47, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.work-card:hover .work-overlay {
+  opacity: 1;
+}
+
+.view-btn {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: none;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.view-btn:hover {
+  transform: scale(1.05);
+}
+
+/* 作品信息 */
+.work-info {
+  padding: var(--space-lg);
+}
+
+.work-category {
+  font-size: 0.8rem;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.work-info h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin: var(--space-sm) 0;
+  color: var(--color-text);
+}
+
+.work-info p {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* ===================================
+   作品详情弹窗
+   =================================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: var(--space-lg);
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  background: var(--color-bg);
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+  z-index: 10;
+}
+
+.modal-close:hover {
+  background: var(--color-bg-secondary);
+}
+
+.modal-image img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.modal-info {
+  padding: var(--space-xl);
+}
+
+.modal-category {
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.modal-info h2 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  margin: var(--space-sm) 0 var(--space-md);
+}
+
+.modal-info p {
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  margin-bottom: var(--space-lg);
+}
+
+.modal-info .btn {
+  margin-top: var(--space-md);
+}
+
+/* ===================================
+   联系区域
+   =================================== */
+.contact-section {
+  background: var(--color-bg);
+  flex-direction: column;
+  text-align: center;
+  min-height: auto;
+  padding: var(--space-3xl) var(--space-2xl);
+}
+
+.contact-content {
+  max-width: 600px;
+}
+
+.contact-content h2 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  margin-bottom: var(--space-md);
+}
+
+.contact-content > p {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2xl);
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-xl);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: all 0.2s ease;
+}
+
+.contact-item:hover {
+  background: rgba(232, 180, 184, 0.2);
+  transform: translateX(8px);
+}
+
+.contact-icon {
+  font-size: 1.5rem;
+}
+
+/* ===================================
+   页脚
+   =================================== */
+.footer {
+  text-align: center;
+  padding: var(--space-xl);
+  color: var(--color-text-light);
+  font-size: 0.85rem;
+  background: var(--color-bg-secondary);
+}
+
+/* ===================================
+   响应式设计
+   =================================== */
+@media (max-width: 768px) {
+  .navbar {
+    padding: var(--space-md) var(--space-lg);
+  }
+  
+  .nav-links {
+    display: none;
+  }
+  
+  .mobile-menu-btn {
+    display: block;
+  }
+  
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-xl);
+  }
+  
+  .about-content h1 {
+    font-size: 2rem;
+  }
+  
+  .about-intro {
+    font-size: 1rem;
+  }
+  
+  .skills-section {
+    justify-content: center;
+  }
+  
+  .works-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .modal-content {
+    max-height: 85vh;
+  }
+  
+  .contact-links {
+    gap: var(--space-sm);
+  }
+  
+  .contact-item {
+    padding: var(--space-md) var(--space-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: var(--space-3xl) var(--space-lg);
+  }
+  
+  .about-avatar img {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .about-content h1 {
+    font-size: 1.75rem;
+  }
+  
+  .filter-tabs {
+    gap: var(--space-xs);
+  }
+  
+  .filter-btn {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: 0.85rem;
+  }
+}

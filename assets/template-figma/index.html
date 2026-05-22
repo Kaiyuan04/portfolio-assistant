@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{NAME}} - 作品集</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">◈</span>
+      <span>{{NAME}}</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn" data-target="works">作品</button>
+      <button class="nav-btn" data-target="about">关于</button>
+      <button class="nav-btn nav-cta" data-target="contact">联系我</button>
+    </div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- 移动端菜单 -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-nav-btn" data-target="works">作品</button>
+    <button class="mobile-nav-btn" data-target="about">关于</button>
+    <button class="mobile-nav-btn" data-target="contact">联系我</button>
+  </div>
+
+  <!-- 英雄区域 -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>
+        你好，我是
+        <span class="gradient-text">{{NAME}}</span>
+      </h1>
+      <p class="hero-subtitle">{{INTRO}}</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" data-target="works">查看作品</button>
+        {{#RESUME_URL}}
+        <a href="{{RESUME_URL}}" class="btn btn-secondary" target="_blank">
+          <span>下载简历</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </a>
+        {{/RESUME_URL}}
+      </div>
+      <div class="hero-social">
+        {{#SOCIAL}}
+        <a href="{{URL}}" class="social-link" target="_blank">{{NAME}}</a>
+        {{/SOCIAL}}
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="gradient-orb"></div>
+      <div class="gradient-orb orb-2"></div>
+    </div>
+  </section>
+
+  <!-- 作品区域 -->
+  <section id="works" class="section works-section">
+    <div class="works-header">
+      <h2>精选作品</h2>
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        {{#CATEGORIES}}
+        <button class="filter-btn" data-filter="{{.}}">{{.}}</button>
+        {{/CATEGORIES}}
+      </div>
+    </div>
+    <div class="works-grid" id="worksGrid">
+      {{#WORKS}}
+      <div class="work-card" data-category="{{CATEGORY}}">
+        <div class="work-image">
+          <img src="{{IMAGE}}" alt="{{TITLE}}">
+          <div class="work-overlay">
+            <button class="view-btn" data-work="{{ID}}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.35-4.35"/>
+              </svg>
+              查看详情
+            </button>
+          </div>
+        </div>
+        <div class="work-info">
+          <span class="work-category" style="--cat-color: {{COLOR}}">{{CATEGORY}}</span>
+          <h3>{{TITLE}}</h3>
+          <p>{{DESC}}</p>
+          <div class="work-tags">
+            {{#TAGS}}
+            <span class="work-tag">{{.}}</span>
+            {{/TAGS}}
+          </div>
+        </div>
+      </div>
+      {{/WORKS}}
+    </div>
+  </section>
+
+  <!-- 作品详情弹窗 -->
+  <div class="modal" id="workModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div class="modal-image">
+        <img src="" alt="" id="modalImage">
+      </div>
+      <div class="modal-info">
+        <span class="modal-category" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+        <div id="modalTags" class="modal-tags"></div>
+        {{#WORKS}}
+        {{#LINK}}
+        <a href="{{LINK}}" class="btn btn-primary" target="_blank">
+          <span>访问项目</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </a>
+        {{/LINK}}
+        {{/WORKS}}
+      </div>
+    </div>
+  </div>
+
+  <!-- 关于区域 -->
+  <section id="about" class="section about-section">
+    <div class="about-container">
+      <div class="about-content">
+        <h2>关于我</h2>
+        <p class="about-text">{{INTRO}}</p>
+        <div class="skills-grid">
+          <h3>专业技能</h3>
+          <div class="skills-list">
+            {{#SKILLS}}
+            <span class="skill-tag" style="--tag-color: {{COLOR}}">{{.}}</span>
+            {{/SKILLS}}
+          </div>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-item">
+          <span class="stat-number">{{WORKS_COUNT}}+</span>
+          <span class="stat-label">完成项目</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">{{YEARS}}+</span>
+          <span class="stat-label">年经验</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系区域 -->
+  <section id="contact" class="section contact-section">
+    <div class="contact-content">
+      <h2>开始合作</h2>
+      <p>如果你对我的作品感兴趣，欢迎联系我！</p>
+      <a href="mailto:{{EMAIL}}" class="contact-cta" id="emailBtn">
+        <span class="cta-icon">✉️</span>
+        <span>发送邮件</span>
+      </a>
+      <div class="contact-social">
+        {{#SOCIAL}}
+        <a href="{{URL}}" class="social-item" target="_blank">
+          <span class="social-icon">{{ICON}}</span>
+          <span>{{NAME}}</span>
+        </a>
+        {{/SOCIAL}}
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span class="logo-icon">◈</span>
+        <span>{{NAME}}</span>
+      </div>
+      <p>© {{YEAR}} {{NAME}}. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
